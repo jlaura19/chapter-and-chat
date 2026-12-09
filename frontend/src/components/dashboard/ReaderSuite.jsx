@@ -12,16 +12,12 @@ const JOURNAL_KINDS = [
 ]
 
 export default function ReaderSuite({ books, loading, currentUsername, onDeleteBook }) {
-  const [goal, setGoal] = useState(0)
   const [entries, setEntries] = useState([])
   const [kindFilter, setKindFilter] = useState('note')
   const [form, setForm] = useState({ kind: 'note', bookTitle: '', page: '', body: '' })
   const [error, setError] = useState('')
 
   useEffect(() => {
-    api.get('/profile')
-      .then((response) => setGoal(response.data.readingGoal || 0))
-      .catch(() => {})
     api.get('/journal')
       .then((response) => setEntries(response.data))
       .catch(() => setEntries([]))
@@ -30,7 +26,6 @@ export default function ReaderSuite({ books, loading, currentUsername, onDeleteB
   const completedCount = books.filter((book) => book.readingStatus === 'Completed').length
   const readingCount = books.filter((book) => book.readingStatus === 'Reading').length
   const toReadCount = books.filter((book) => book.readingStatus === 'To Read').length
-  const goalPercent = goal > 0 ? Math.min(100, Math.round((completedCount / goal) * 100)) : 0
   const visibleEntries = entries.filter((entry) => entry.kind === kindFilter)
 
   const handleAddEntry = async (event) => {
@@ -63,24 +58,8 @@ export default function ReaderSuite({ books, loading, currentUsername, onDeleteB
   return (
     <div className="space-y-6">
       <Card>
-        <SectionTitle aside={<Link to="/profile" className="font-display text-sm text-burgundy hover:underline">Edit goal</Link>}>
-          Reading goal
-        </SectionTitle>
-        {goal > 0 ? (
-          <div className="space-y-3">
-            <p className="font-display text-lg">
-              {completedCount} of {goal} books finished this year
-            </p>
-            <div className="h-3 overflow-hidden rounded-full border border-gold bg-parchment" role="progressbar"
-              aria-valuenow={goalPercent} aria-valuemin={0} aria-valuemax={100}>
-              <div className="h-full bg-gradient-to-r from-gold to-burgundy transition-all" style={{ width: `${goalPercent}%` }} />
-            </div>
-          </div>
-        ) : (
-          <p className="italic text-sepia/70">
-            Set a yearly reading goal in <Link to="/profile" className="text-burgundy underline">your profile</Link> to track it here.
-          </p>
-        )}
+        <SectionTitle>Reading snapshot</SectionTitle>
+        <p className="mb-4 text-sm text-sepia/70">A quick look at the books on your shelf.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge tone="burgundy">{completedCount} finished</Badge>
           <Badge>{readingCount} reading</Badge>

@@ -285,7 +285,7 @@ export default function ClubHub({ currentUsername }) {
             return (
               <li key={member.user.id} className="flex items-center gap-2 rounded-full border border-gold/70 bg-parchment py-1 pl-1 pr-3 text-sm">
                 <Avatar user={member.user} size="sm" />
-                <span>{member.user.displayName || member.user.username}</span>
+                <span>{member.user.username}</span>
                 {reading && <span className="text-xs text-burgundy">p. {reading.page}</span>}
               </li>
             )

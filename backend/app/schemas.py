@@ -1,6 +1,4 @@
 from typing import Literal
-from uuid import UUID
-
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
@@ -15,29 +13,36 @@ class CamelModel(BaseModel):
 
 
 class ProfileUpdate(CamelModel):
-    display_name: str | None = Field(None, max_length=64)
-    bio: str | None = Field(None, max_length=300)
-    favorite_genres: str | None = Field(None, max_length=255)
-    reading_goal: int | None = Field(None, ge=0, le=500)
-    theme_preference: Literal["LIGHT", "DARK", "SYSTEM"] | None = None
-    notify_meetings: bool | None = None
-    notify_messages: bool | None = None
-    notify_reactions: bool | None = None
-    show_avatars: bool | None = None
+    model_config = ConfigDict(extra="forbid")
 
-
-class GuestIn(CamelModel):
-    guest_id: UUID
+    username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_]+$")
 
 
 class RegisterIn(CamelModel):
-    email: str = Field(max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    model_config = ConfigDict(extra="forbid")
+
+    username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_]+$")
     password: str = Field(min_length=8, max_length=128)
-    display_name: str = Field("", max_length=64)
 
 
 class LoginIn(CamelModel):
-    email: str = Field(max_length=255)
+    model_config = ConfigDict(extra="forbid")
+
+    username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_]+$")
+    password: str = Field(max_length=128)
+
+
+class LegacyMigrationIn(CamelModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_]+$")
+    password: str = Field(max_length=128)
+
+
+class AccountDeleteIn(CamelModel):
+    model_config = ConfigDict(extra="forbid")
+
     password: str = Field(max_length=128)
 
 

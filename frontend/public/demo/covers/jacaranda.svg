@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#e8d5bc"/><rect x="28" y="28" width="344" height="544" fill="#98a5a1"/>
+  <path d="M205 430V153m0 106-77-80m77 39 85-91m-85 162-81 29m81-89 95 16" stroke="#55463d" stroke-width="14" fill="none"/>
+  <path d="M122 180c-39-42-10-82 31-72 26 27 13 63-31 72m171-55c-43-23-68 14-48 49 38 13 61-9 48-49M123 367c-44-31-70 3-51 40 41 16 67-4 51-40" fill="#8c7ca4"/>
+  <circle cx="282" cy="282" r="15" fill="#9a82aa"/><circle cx="118" cy="286" r="12" fill="#ad91b4"/>
+  <path d="M28 436c100-22 219-22 344 0v136H28z" fill="#6b8079"/>
+  <text x="54" y="92" fill="#fff2d6" font-family="Georgia,serif" font-size="22" letter-spacing="4">COMING OF AGE</text>
+  <text x="54" y="493" fill="#fff2d6" font-family="Georgia,serif" font-size="42">UNDER THE</text>
+  <text x="54" y="540" fill="#fff2d6" font-family="Georgia,serif" font-size="42">JACARANDA</text>
+</svg>

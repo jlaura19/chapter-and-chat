@@ -2,7 +2,9 @@
 
 FastAPI backend for Chapter & Chat. The frontend in `../frontend` talks to it through the `/api` and `/ws` paths.
 
-The app creates a guest profile automatically for each browser. Its random guest ID is stored in that browser's local storage; clearing site data disconnects the browser from its guest-owned books, journal, and club memberships. Guest profiles do not use passwords or account sign-up/login endpoints.
+Regular accounts use a username and password. The `Continue as guest` action signs into one shared, seeded demo account so judges can explore books across multiple genres, clubs, member profiles, reviews, discussions, events, nominations, and illustrated profile/cover images. Demo changes are shared with other visitors; do not enter real personal information in demo mode.
+
+Older email-based accounts can be moved once from the sign-in screen by entering the old email and password and choosing a username. The migration clears the stored email and legacy profile fields; the password hash and linked reading/club content are retained. Profile fields are limited to username and profile picture, and account deletion removes the user's linked records.
 
 ## Setup
 
@@ -24,8 +26,11 @@ python -c "import secrets; print(secrets.token_urlsafe(64))"
 
 - **Development (default):** SQLite at `sqlite:///./bookclub.db`.
 - **PostgreSQL:** set `DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST:5432/bookclub`. The `psycopg[binary]` driver is already in `requirements.txt`.
+- **Vercel production/preview:** configure a persistent PostgreSQL `DATABASE_URL` and a long random `JWT_SECRET`. Startup fails clearly when either requirement is missing, rather than issuing tokens that fail across function instances or writing to ephemeral SQLite.
 
-Tables are created at startup with `Base.metadata.create_all`. Alembic is not set up yet, so schema changes to an existing database need a manual migration until it is added.
+Tables are created at startup with `Base.metadata.create_all`. Startup also clears deprecated profile fields and seeds versioned demo fixtures when absent. Those fixtures and their local image assets are regular source files, so they are included when the application is committed and deployed. Existing email values remain only for the one-time account migration and are cleared as accounts migrate. Alembic is not set up yet; PostgreSQL structural changes need a manual migration until it is added.
+
+The local `bookclub.db` file is not synchronized by Git and should not be committed as a way to publish content. Local-only records will not automatically appear on Vercel. For a shared staging/demo database, set the same private `DATABASE_URL` in the local backend environment and Vercel Preview; use a separate database from production and never commit its credentials. The synthetic versioned fixtures are the recommended way to publish sample content.
 
 ## Run
 

@@ -1,6 +1,6 @@
 from datetime import UTC, datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -24,6 +24,8 @@ class User(Base):
     favorite_genres: Mapped[str] = mapped_column(String(255), default="")
     reading_goal: Mapped[int] = mapped_column(Integer, default=0)
     avatar_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    avatar_data: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
+    avatar_content_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
     theme_preference: Mapped[str] = mapped_column(String(16), default="SYSTEM")
     notify_meetings: Mapped[bool] = mapped_column(Boolean, default=True)
     notify_messages: Mapped[bool] = mapped_column(Boolean, default=True)
@@ -220,3 +222,9 @@ class NominationVote(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     nomination_id: Mapped[int] = mapped_column(ForeignKey("club_nominations.id", ondelete="CASCADE"))
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+
+
+class DemoSeed(Base):
+    __tablename__ = "demo_seeds"
+
+    key: Mapped[str] = mapped_column(String(32), primary_key=True)

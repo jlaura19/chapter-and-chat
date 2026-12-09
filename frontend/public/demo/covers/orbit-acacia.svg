@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#182d42"/><rect x="28" y="28" width="344" height="544" fill="#274b5b"/>
+  <circle cx="286" cy="152" r="61" fill="#f3d17f"/><circle cx="305" cy="137" r="61" fill="#274b5b"/>
+  <path d="M28 383c79-63 138-56 211-4 56 40 95 39 133 12v181H28z" fill="#819069"/>
+  <path d="M205 424V230m0 76-82-52m82 39 76-73m-76 21-43-83m43 111 42-91" fill="none" stroke="#332c29" stroke-width="13"/>
+  <path d="M104 254c-35-36-16-75 22-84 26 18 29 57-22 84m180-28c-28-39-5-76 32-80 22 22 21 59-32 80" fill="#a2b17a"/>
+  <circle cx="84" cy="148" r="3" fill="#fff0bd"/><circle cx="166" cy="116" r="3" fill="#fff0bd"/><circle cx="222" cy="185" r="3" fill="#fff0bd"/>
+  <text x="54" y="92" fill="#f5e6bf" font-family="Georgia,serif" font-size="22" letter-spacing="4">SCIENCE FICTION</text>
+  <text x="54" y="488" fill="#fff1d2" font-family="Georgia,serif" font-size="38">ORBIT OF</text>
+  <text x="54" y="534" fill="#fff1d2" font-family="Georgia,serif" font-size="38">THE ACACIA</text>
+</svg>

@@ -31,10 +31,7 @@ export default function App() {
       let authenticated = false
       try {
         if (getToken()) {
-          const { data } = await api.get('/auth/me')
-          if (!cancelled) {
-            applyTheme(data.themePreference)
-          }
+          await api.get('/auth/me')
           authenticated = true
         }
       } catch (error) {
@@ -75,7 +72,7 @@ export default function App() {
       <AuthPage
         onAuthenticated={(data) => {
           setSession(data)
-          applyTheme(data.user.themePreference)
+          applyTheme()
           setNeedsAuth(false)
         }}
       />

@@ -22,19 +22,7 @@ def user_out(user: User) -> dict:
     return {
         "id": user.id,
         "username": user.username,
-        "email": user.email,
-        "role": user.role,
-        "displayName": user.display_name,
-        "bio": user.bio,
-        "favoriteGenres": user.favorite_genres,
-        "readingGoal": user.reading_goal,
         "avatarUrl": user.avatar_url,
-        "themePreference": user.theme_preference,
-        "notifyMeetings": user.notify_meetings,
-        "notifyMessages": user.notify_messages,
-        "notifyReactions": user.notify_reactions,
-        "showAvatars": user.show_avatars,
-        "createdAt": user.created_at,
     }
 
 
@@ -60,6 +48,7 @@ def review_out(review: Review) -> dict:
         "bookId": review.book_id,
         "reviewerId": review.reviewer_id,
         "reviewerUsername": review.reviewer.username,
+        "reviewerAvatarUrl": review.reviewer.avatar_url,
         "rating": review.rating,
         "readingStatus": review.reading_status,
         "comment": review.comment,

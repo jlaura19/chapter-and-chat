@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#e8d8c1"/><rect x="28" y="28" width="344" height="544" fill="#b87968"/>
+  <circle cx="201" cy="266" r="109" fill="#efd18b"/>
+  <path d="M89 267c42-19 72-20 112 0 39 20 73 18 111-1" fill="none" stroke="#f9edcf" stroke-width="7"/>
+  <path d="M113 215c31-37 60-52 88-48 27 3 48 25 76 63" fill="none" stroke="#775766" stroke-width="6"/>
+  <path d="M112 322c55 30 113 31 178-5" fill="none" stroke="#775766" stroke-width="6"/>
+  <path d="M60 407h280M60 428h230" stroke="#f1dfba" stroke-width="3" opacity=".8"/>
+  <text x="54" y="92" fill="#fff1d2" font-family="Georgia,serif" font-size="22" letter-spacing="4">POEMS</text>
+  <text x="54" y="493" fill="#fff1d2" font-family="Georgia,serif" font-size="43">BORROWED</text>
+  <text x="54" y="540" fill="#fff1d2" font-family="Georgia,serif" font-size="43">LIGHT</text>
+</svg>

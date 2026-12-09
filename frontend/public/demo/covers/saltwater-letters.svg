@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#eadac2"/><rect x="28" y="28" width="344" height="544" fill="#8aa7a7"/>
+  <circle cx="96" cy="177" r="44" fill="#f0d195"/>
+  <path d="M28 329c57-30 95-30 145-4 55 29 118 26 199-6v253H28z" fill="#4d858e"/>
+  <path d="M28 401c70-21 121-5 182 18 63 24 110 18 162 0v153H28z" fill="#315c73"/>
+  <path d="M91 273h218v146H91z" fill="#f0e2c7"/>
+  <path d="m91 274 109 88 109-88M91 419l80-76m138 76-80-76" fill="none" stroke="#b87765" stroke-width="8"/>
+  <text x="54" y="92" fill="#fff5df" font-family="Georgia,serif" font-size="22" letter-spacing="4">A LOVE STORY</text>
+  <text x="54" y="488" fill="#fff5df" font-family="Georgia,serif" font-size="40">SALTWATER</text>
+  <text x="54" y="534" fill="#fff5df" font-family="Georgia,serif" font-size="40">LETTERS</text>
+</svg>

@@ -231,7 +231,7 @@ export default function CommunityPage() {
               {reviews.map((review) => (
                 <li key={review.id} className="space-y-3 border-b border-gold/40 pb-5 last:border-b-0 last:pb-0">
                   <div className="flex flex-wrap items-center gap-3">
-                    <Avatar user={{ username: review.reviewerUsername }} size="sm" />
+                    <Avatar user={{ username: review.reviewerUsername, avatarUrl: review.reviewerAvatarUrl }} size="sm" />
                     <strong className="font-display text-sepia">{review.reviewerUsername}</strong>
                     <Badge>{review.readingStatus}</Badge>
                     <span className="text-sm text-sepia/70">Rating: {review.rating}/5</span>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#1e3341"/><rect x="28" y="28" width="344" height="544" fill="#476b71"/>
+  <circle cx="202" cy="199" r="81" fill="#e7cc88"/>
+  <path d="M48 442h52V303h44v139h30V255h54v187h28V327h45v115h51v130H48z" fill="#263d4a"/>
+  <path d="M75 354h16m70-39h17m52-23h18m34 63h18m-167 52h15m103-13h16" stroke="#f0da9c" stroke-width="6"/>
+  <path d="M45 472h310" stroke="#9fc2b4" stroke-width="4"/>
+  <text x="54" y="92" fill="#f7edcf" font-family="Georgia,serif" font-size="22" letter-spacing="3">SPECULATIVE FICTION</text>
+  <text x="54" y="493" fill="#fff1d2" font-family="Georgia,serif" font-size="39">THE SHAPE OF</text>
+  <text x="54" y="540" fill="#fff1d2" font-family="Georgia,serif" font-size="39">TOMORROW</text>
+</svg>
