@@ -89,7 +89,7 @@ export function Avatar({ user, size = 'md' }) {
     md: 'h-10 w-10 text-sm',
     lg: 'h-20 w-20 text-2xl',
   }
-  const label = (user?.displayName || user?.username || '?').trim()
+  const label = (user?.username || '?').trim()
   const src = resolveMediaUrl(user?.avatarUrl)
 
   if (src) {

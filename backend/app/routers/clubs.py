@@ -151,7 +151,7 @@ def join_club(club_id: int, body: JoinIn, user: CurrentUser, db: Session = Depen
             _admin_user_ids(db, club_id),
             club_id,
             "join_request",
-            f"{user.display_name or user.username} asked to join {club.name}",
+            f"{user.username} asked to join {club.name}",
         )
     return {"status": "pending", "club": club_out(db, club, None)}
 

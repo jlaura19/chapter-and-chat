@@ -1,14 +1,17 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File, Response, status
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..database import get_db
-from ..media import delete_upload, save_image
-from ..models import JournalEntry
-from ..schemas import JournalIn, ProfileUpdate
+from ..media import delete_upload, read_image
+from ..models import Book, JournalEntry, User
+from ..schemas import AccountDeleteIn, JournalIn, ProfileUpdate
 from ..security import CurrentUser
 from ..serializers import journal_out, user_out
+from ..passwords import verify_password
+from ..demo import DEMO_USERNAMES, DEMO_USERNAME
 
 router = APIRouter(tags=["personal"])
 
@@ -51,11 +54,21 @@ def get_profile(user: CurrentUser) -> dict:
 
 @router.put("/profile")
 def update_profile(body: ProfileUpdate, user: CurrentUser, db: Session = Depends(get_db)) -> dict:
-    for field, value in body.model_dump(exclude_unset=True).items():
-        if isinstance(value, str):
-            value = value.strip()
-        setattr(user, field, value)
-    db.commit()
+    if user.username == DEMO_USERNAME:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "The shared demo profile cannot be changed")
+    username = body.username.strip().lower()
+    if username in DEMO_USERNAMES:
+        raise HTTPException(status.HTTP_409_CONFLICT, "That username is reserved")
+    existing = db.scalar(select(User).where(func.lower(User.username) == username, User.id != user.id))
+    if existing is not None:
+        raise HTTPException(status.HTTP_409_CONFLICT, "That username is already taken")
+    user.username = username
+    user.display_name = username
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "That username is already taken")
     return user_out(user)
 
 
@@ -65,16 +78,53 @@ async def upload_avatar(
     db: Session = Depends(get_db),
     avatar: UploadFile = File(...),
 ) -> dict:
-    new_url = await save_image(avatar, "avatars", get_settings().max_avatar_bytes)
+    if user.username == DEMO_USERNAME:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "The shared demo profile cannot be changed")
+    data, _, content_type = await read_image(avatar, get_settings().max_avatar_bytes)
     delete_upload(user.avatar_url)
-    user.avatar_url = new_url
+    user.avatar_data = data
+    user.avatar_content_type = content_type
+    user.avatar_url = f"/api/profile/avatar/{user.id}"
     db.commit()
     return user_out(user)
+
+
+@router.get("/profile/avatar/{user_id}")
+def get_avatar(user_id: int, db: Session = Depends(get_db)) -> Response:
+    user = db.get(User, user_id)
+    if user is None or user.avatar_data is None or user.avatar_content_type is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Profile picture not found")
+    return Response(
+        content=user.avatar_data,
+        media_type=user.avatar_content_type,
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @router.delete("/profile/avatar")
 def remove_avatar(user: CurrentUser, db: Session = Depends(get_db)) -> dict:
+    if user.username == DEMO_USERNAME:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "The shared demo profile cannot be changed")
     delete_upload(user.avatar_url)
     user.avatar_url = None
+    user.avatar_data = None
+    user.avatar_content_type = None
     db.commit()
     return user_out(user)
+
+
+@router.delete("/profile")
+def delete_account(body: AccountDeleteIn, user: CurrentUser, db: Session = Depends(get_db)) -> dict:
+    if user.username == DEMO_USERNAME:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "The shared demo account cannot be deleted")
+    if not verify_password(body.password, user.password_hash):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Incorrect password")
+
+    avatar_url = user.avatar_url
+    cover_urls = db.scalars(select(Book.cover_image_url).where(Book.owner_id == user.id)).all()
+    db.delete(user)
+    db.commit()
+    delete_upload(avatar_url)
+    for cover_url in cover_urls:
+        delete_upload(cover_url)
+    return {"deleted": True}

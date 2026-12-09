@@ -13,6 +13,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const currentUsername = getCurrentUsername()
+  const isDemo = currentUsername === 'demo_reader'
 
   useEffect(() => {
     api.get('/books/mine')
@@ -46,7 +47,11 @@ export default function DashboardPage() {
             <header>
               <p className="font-display text-xs uppercase tracking-[0.25em] text-burgundy"> · Personal</p>
               <h2 id="reader-suite-title" className="font-display text-3xl">Personal Reader Suite</h2>
-              <p className="italic text-sepia/70">Only you can see your shelf, goals, and journal.</p>
+              <p className="italic text-sepia/70">
+                {isDemo
+                  ? 'Shared judges’ demo: other guests can see activity on this account.'
+                  : 'Your shelf is linked to your username; journal entries are private to your account.'}
+              </p>
             </header>
             <ReaderSuite
               books={books}

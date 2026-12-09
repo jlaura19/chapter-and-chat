@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#263039"/><rect x="28" y="28" width="344" height="544" fill="#65756f"/>
+  <path d="M87 404V186m112 218V151m111 253V197" stroke="#2f403d" stroke-width="13"/>
+  <path d="M47 257c2-68 75-91 113-37-4 57-57 83-113 37m96-67c4-66 78-84 113-28-9 57-63 79-113 28m28 75c8-61 76-72 104-18-13 50-65 66-104 18" fill="#a4b38c"/>
+  <path d="M47 407h306" stroke="#d3ba7e" stroke-width="5"/>
+  <path d="M28 437c77-28 123-26 172 0 51 27 108 26 172-1v136H28z" fill="#314e4a"/>
+  <circle cx="87" cy="254" r="12" fill="#c27c63"/><circle cx="200" cy="230" r="12" fill="#d7bb79"/><circle cx="309" cy="274" r="12" fill="#c27c63"/>
+  <text x="54" y="92" fill="#f2e4c4" font-family="Georgia,serif" font-size="22" letter-spacing="4">THRILLER</text>
+  <text x="54" y="493" fill="#fff0d2" font-family="Georgia,serif" font-size="42">THE GLASS</text>
+  <text x="54" y="540" fill="#fff0d2" font-family="Georgia,serif" font-size="42">ORCHARD</text>
+</svg>

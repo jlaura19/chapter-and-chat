@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#302b35"/><rect x="28" y="28" width="344" height="544" fill="#66504c"/>
+  <path d="M89 404V161h222v243" fill="#c6a978"/>
+  <path d="M112 382V184h176v198" fill="#362f3b"/>
+  <path d="M139 211h122v171H139z" fill="#827061"/>
+  <path d="M200 211v171M139 294h122" stroke="#c6a978" stroke-width="8"/>
+  <circle cx="200" cy="290" r="28" fill="#d9bd7a"/>
+  <circle cx="200" cy="290" r="10" fill="#66504c"/>
+  <path d="M198 315v85m0-16h38m-38-22h26" stroke="#e5cb8e" stroke-width="9"/>
+  <path d="M53 449h294" stroke="#d8c093" stroke-width="2"/>
+  <text x="54" y="92" fill="#f3dfb5" font-family="Georgia,serif" font-size="22" letter-spacing="3">HISTORICAL MYSTERY</text>
+  <text x="54" y="495" fill="#fff0d2" font-family="Georgia,serif" font-size="42">THE GILDED</text>
+  <text x="54" y="540" fill="#fff0d2" font-family="Georgia,serif" font-size="42">KEY</text>
+</svg>

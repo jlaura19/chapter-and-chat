@@ -1,4 +1,5 @@
 import logging
+import os
 import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
@@ -19,6 +20,8 @@ CLUB_ADMIN_ROLES = ("owner", "admin")
 
 _settings = get_settings()
 if not _settings.jwt_secret:
+    if os.getenv("VERCEL") == "1" and os.getenv("VERCEL_ENV") in ("production", "preview"):
+        raise RuntimeError("JWT_SECRET must be configured in Vercel for stable authentication.")
     logger.warning("JWT_SECRET is not set; using a random per-process secret. Sessions reset on restart.")
 _JWT_SECRET = _settings.jwt_secret or secrets.token_urlsafe(48)
 

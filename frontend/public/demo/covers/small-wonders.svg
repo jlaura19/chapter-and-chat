@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#e8d7b5"/><rect x="28" y="28" width="344" height="544" fill="#ad7057"/>
+  <circle cx="286" cy="180" r="68" fill="#efd28c"/>
+  <path d="M28 369c88-63 153-40 219 5 45 31 84 32 125 6v192H28z" fill="#61745b"/>
+  <path d="M28 431c94-33 174-14 344 15v126H28z" fill="#385e56"/>
+  <path d="M108 432c-17-55-1-106 30-131 30 35 42 79 21 131m-27-68 30-25" fill="none" stroke="#f1dfb8" stroke-width="8"/>
+  <text x="54" y="92" fill="#fff1d2" font-family="Georgia,serif" font-size="22" letter-spacing="4">A NOVEL</text>
+  <text x="54" y="480" fill="#fff1d2" font-family="Georgia,serif" font-size="37">A SEASON OF</text>
+  <text x="54" y="526" fill="#fff1d2" font-family="Georgia,serif" font-size="37">SMALL WONDERS</text>
+</svg>

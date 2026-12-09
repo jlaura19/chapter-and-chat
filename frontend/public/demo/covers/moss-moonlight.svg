@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#202c39"/><rect x="28" y="28" width="344" height="544" fill="#435b50"/>
+  <circle cx="273" cy="162" r="73" fill="#e4d59e"/>
+  <path d="M28 394 116 214l48 95 51-142 83 227 42-95 32 72v201H28z" fill="#263d39"/>
+  <path d="M28 461c82-49 153-19 219 1 43 13 83 5 125-14v124H28z" fill="#68805c"/>
+  <path d="M196 455V315m0 60-47-34m47 17 44-50" stroke="#d3bc7d" stroke-width="7" fill="none"/>
+  <circle cx="147" cy="337" r="10" fill="#e9c579"/><circle cx="241" cy="308" r="9" fill="#e9c579"/>
+  <text x="54" y="92" fill="#f5eac5" font-family="Georgia,serif" font-size="22" letter-spacing="4">FANTASY</text>
+  <text x="54" y="493" fill="#fff3d4" font-family="Georgia,serif" font-size="43">MOSS &amp;</text>
+  <text x="54" y="540" fill="#fff3d4" font-family="Georgia,serif" font-size="43">MOONLIGHT</text>
+</svg>

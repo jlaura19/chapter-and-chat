@@ -39,7 +39,7 @@ export default function AppHeader({ title, subtitle, primaryAction }) {
           <NotificationBell />
           <Link to="/profile" className="flex items-center gap-2 rounded-full border border-gold py-1 pl-1 pr-3 font-display text-sm hover:border-burgundy">
             <Avatar user={me ?? { username: getCurrentUsername() }} size="sm" />
-            <span>{me?.displayName || getCurrentUsername() || 'Reader'}</span>
+            <span>{me?.username || getCurrentUsername() || 'Reader'}</span>
           </Link>
           {me && <button
             type="button"
@@ -49,7 +49,7 @@ export default function AppHeader({ title, subtitle, primaryAction }) {
             }}
             className="rounded-full border border-gold/70 px-3 py-1 text-xs text-sepia/70 hover:border-burgundy hover:text-burgundy"
           >
-            {me.email ? 'Sign out' : 'Create Account'}
+            Sign out
           </button>}
         </div>
       </div>

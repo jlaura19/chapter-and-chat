@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#2c3046"/>
+  <rect x="28" y="28" width="344" height="544" fill="#493b54"/>
+  <path d="M28 390h344v182H28z" fill="#202c39"/>
+  <path d="M60 389 200 245l140 144" fill="none" stroke="#c5a880" stroke-width="12"/>
+  <path d="M95 389v-80M200 389v-145M305 389v-80" stroke="#c5a880" stroke-width="8"/>
+  <path d="M83 250h24v48H83zM188 186h24v55h-24zM293 250h24v48h-24z" fill="#e8bd71"/>
+  <path d="M95 242c-22-20-18-43 0-58 18 15 22 38 0 58M200 178c-23-23-18-47 0-63 18 16 23 40 0 63M305 242c-22-20-18-43 0-58 18 15 22 38 0 58" fill="#f6d996"/>
+  <text x="54" y="92" fill="#f6d996" font-family="Georgia,serif" font-size="24" letter-spacing="5">A MYSTERY</text>
+  <text x="54" y="462" fill="#fff0d2" font-family="Georgia,serif" font-size="43">LANTERNS</text>
+  <text x="54" y="510" fill="#fff0d2" font-family="Georgia,serif" font-size="36">AT DAWN</text>
+  <text x="54" y="548" fill="#f6d996" font-family="Georgia,serif" font-size="19" letter-spacing="3">M. A. KAMAU</text>
+</svg>

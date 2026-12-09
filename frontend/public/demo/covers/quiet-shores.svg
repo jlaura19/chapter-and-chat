@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">
+  <rect width="400" height="600" fill="#d9c7a6"/>
+  <rect x="28" y="28" width="344" height="544" fill="#34535a"/>
+  <path d="M28 370c76-53 126-50 188-9 53 35 104 39 156 5v206H28z" fill="#8c9a83"/>
+  <path d="M28 420c82-36 142-23 204 10 50 27 95 27 140 4v138H28z" fill="#c6a77a"/>
+  <path d="M48 470c90-21 168 18 305 4" fill="none" stroke="#f0ddba" stroke-width="8"/>
+  <circle cx="288" cy="166" r="46" fill="#e5c27b"/>
+  <text x="52" y="92" fill="#fff3d8" font-family="Georgia,serif" font-size="26" letter-spacing="5">A NOVEL</text>
+  <text x="52" y="270" fill="#fff3d8" font-family="Georgia,serif" font-size="38">THE MAP OF</text>
+  <text x="52" y="318" fill="#fff3d8" font-family="Georgia,serif" font-size="38">QUIET SHORES</text>
+  <text x="52" y="530" fill="#fff3d8" font-family="Georgia,serif" font-size="22" letter-spacing="3">NIA WEKESA</text>
+</svg>

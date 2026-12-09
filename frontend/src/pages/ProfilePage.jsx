@@ -3,33 +3,22 @@ import AppHeader from '../components/AppHeader'
 import { Avatar, Button, Card, Container, Field, Notice, Page, SectionTitle, inputClass } from '../components/ui'
 import api from '../services/api'
 import { errorMessage } from '../services/errors'
-import { applyTheme } from '../services/theme'
-
-const THEMES = [
-  { value: 'LIGHT', label: 'Parchment (light)' },
-  { value: 'DARK', label: 'Midnight (dark)' },
-  { value: 'SYSTEM', label: 'Match my system' },
-]
-
-const TOGGLES = [
-  { key: 'notifyMeetings', label: 'Meetup and RSVP alerts' },
-  { key: 'notifyMessages', label: 'New discussion messages' },
-  { key: 'notifyReactions', label: 'Reactions to my thoughts' },
-  { key: 'showAvatars', label: 'Show member avatars' },
-]
+import { clearToken } from '../services/session'
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState(null)
-  const [form, setForm] = useState(null)
+  const [username, setUsername] = useState('')
+  const [deletePassword, setDeletePassword] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
+  const isDemo = profile?.username === 'demo_reader'
 
   useEffect(() => {
     api.get('/profile')
       .then((response) => {
         setProfile(response.data)
-        setForm(toForm(response.data))
+        setUsername(response.data.username)
       })
       .catch((err) => setError(errorMessage(err, 'Could not load your profile.')))
   }, [])
@@ -40,22 +29,12 @@ export default function ProfilePage() {
     setError('')
     setNotice('')
     try {
-      const response = await api.put('/profile', {
-        displayName: form.displayName.trim(),
-        bio: form.bio.trim(),
-        favoriteGenres: form.favoriteGenres.trim(),
-        readingGoal: Number(form.readingGoal) || 0,
-        themePreference: form.themePreference,
-        notifyMeetings: form.notifyMeetings,
-        notifyMessages: form.notifyMessages,
-        notifyReactions: form.notifyReactions,
-        showAvatars: form.showAvatars,
-      })
+      const response = await api.put('/profile', { username: username.trim() })
       setProfile(response.data)
-      setForm(toForm(response.data))
-      setNotice('Profile saved.')
+      setUsername(response.data.username)
+      setNotice('Username saved.')
     } catch (err) {
-      setError(errorMessage(err, 'Could not save your profile.'))
+      setError(errorMessage(err, 'Could not save your username.'))
     } finally {
       setSaving(false)
     }
@@ -73,118 +52,107 @@ export default function ProfilePage() {
     try {
       const response = await api.post('/profile/avatar', body)
       setProfile(response.data)
-      setNotice('Avatar updated.')
+      setNotice('Profile picture updated.')
     } catch (err) {
       setError(errorMessage(err, 'Could not upload that image.'))
     }
   }
 
   const handleRemoveAvatar = async () => {
+    setError('')
     try {
       const response = await api.delete('/profile/avatar')
       setProfile(response.data)
+      setNotice('Profile picture removed.')
     } catch (err) {
-      setError(errorMessage(err, 'Could not remove your avatar.'))
+      setError(errorMessage(err, 'Could not remove your profile picture.'))
+    }
+  }
+
+  const handleDeleteAccount = async (event) => {
+    event.preventDefault()
+    if (!window.confirm('Delete your account and its associated books, posts, and club activity? This cannot be undone.')) {
+      return
+    }
+    setError('')
+    try {
+      await api.delete('/profile', { data: { password: deletePassword } })
+      clearToken()
+      window.dispatchEvent(new Event('chapter-chat:session-expired'))
+    } catch (err) {
+      setError(errorMessage(err, 'Could not delete your account.'))
     }
   }
 
   return (
     <Page>
-      <AppHeader title="My Profile" subtitle="Your reader identity and preferences" />
+      <AppHeader title="My Profile" subtitle="Username and profile picture" />
       <Container>
         {error && <Notice>{error}</Notice>}
         {notice && <Notice tone="info">{notice}</Notice>}
 
-        {!form ? (
+        {!profile ? (
           !error && <p className="italic text-sepia/70">Loading your profile…</p>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
             <Card className="flex flex-col items-center gap-4 text-center">
               <Avatar user={profile} size="lg" />
-              <p className="font-display text-xl">{profile.displayName || profile.username}</p>
-              <p className="text-sm text-sepia/70">{profile.email || `@${profile.username}`}</p>
-              {profile.username.startsWith('guest_') && (
-                <p className="text-xs text-sepia/60">
-                  This guest profile belongs to this browser. Clearing site data will disconnect it from your books and clubs. Sign out and create an account to keep your library.
+              <p className="font-display text-xl">@{profile.username}</p>
+              {isDemo ? (
+                <p className="text-sm text-sepia/70">
+                  This is the shared judges’ demo account. Its sample content is visible to other visitors.
                 </p>
-              )}
-              <label className="cursor-pointer rounded-sm border border-gold px-4 py-2 font-display hover:border-burgundy">
-                Upload avatar
-                <input type="file" accept="image/*" className="sr-only" onChange={handleAvatar} />
-              </label>
-              {profile.avatarUrl && (
-                <Button variant="ghost" onClick={handleRemoveAvatar}>Remove avatar</Button>
+              ) : (
+                <>
+                  <label className="cursor-pointer rounded-sm border border-gold px-4 py-2 font-display hover:border-burgundy">
+                    Upload profile picture
+                    <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" className="sr-only"
+                      onChange={handleAvatar} />
+                  </label>
+                  {profile.avatarUrl && (
+                    <Button variant="ghost" onClick={handleRemoveAvatar}>Remove profile picture</Button>
+                  )}
+                </>
               )}
             </Card>
 
             <div className="space-y-8">
-              <Card>
-                <SectionTitle>Details</SectionTitle>
-                <form className="grid gap-4 md:grid-cols-2" onSubmit={handleSave}>
-                  <Field id="pDisplay" label="Display name">
-                    <input id="pDisplay" maxLength={64} className={inputClass} value={form.displayName}
-                      onChange={(e) => setForm({ ...form, displayName: e.target.value })} />
-                  </Field>
-                  <Field id="pGoal" label="Reading goal (books this year)">
-                    <input id="pGoal" type="number" min={0} max={500} className={inputClass} value={form.readingGoal}
-                      onChange={(e) => setForm({ ...form, readingGoal: e.target.value })} />
-                  </Field>
-                  <div className="md:col-span-2">
-                    <Field id="pBio" label="About me">
-                      <textarea id="pBio" rows={3} maxLength={300} className={inputClass} value={form.bio}
-                        onChange={(e) => setForm({ ...form, bio: e.target.value })} />
+              {!isDemo && (
+                <Card>
+                  <SectionTitle>Account identity</SectionTitle>
+                  <form className="space-y-4" onSubmit={handleSave}>
+                    <Field id="profileUsername" label="Username">
+                      <input id="profileUsername" required minLength={3} maxLength={32}
+                        pattern="[A-Za-z0-9_]+" className={inputClass} value={username}
+                        onChange={(event) => setUsername(event.target.value)} autoComplete="username" />
                     </Field>
-                  </div>
-                  <div className="md:col-span-2">
-                    <Field id="pGenres" label="Favorite genres">
-                      <input id="pGenres" maxLength={255} className={inputClass} placeholder="Gothic, mystery, history"
-                        value={form.favoriteGenres} onChange={(e) => setForm({ ...form, favoriteGenres: e.target.value })} />
-                    </Field>
-                  </div>
-                  <Field id="pTheme" label="Theme">
-                    <select id="pTheme" className={inputClass} value={form.themePreference}
-                      onChange={(e) => {
-                        setForm({ ...form, themePreference: e.target.value })
-                        applyTheme(e.target.value)
-                      }}>
-                      {THEMES.map((theme) => <option key={theme.value} value={theme.value}>{theme.label}</option>)}
-                    </select>
-                  </Field>
-                  <p className="text-sm text-sepia/70 md:col-span-2">Select a theme to preview it, then save your profile to keep it.</p>
-                  <fieldset className="space-y-2">
-                    <legend className="font-display text-sm uppercase tracking-wide text-sepia/80">Notifications</legend>
-                    {TOGGLES.map((toggle) => (
-                      <label key={toggle.key} className="flex items-center gap-2 text-sm">
-                        <input type="checkbox" checked={form[toggle.key]}
-                          onChange={(e) => setForm({ ...form, [toggle.key]: e.target.checked })} />
-                        {toggle.label}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <div className="md:col-span-2">
-                    <Button type="submit" disabled={saving}>Save profile</Button>
-                  </div>
-                </form>
-              </Card>
+                    <p className="text-xs text-sepia/70">Use 3–32 letters, numbers, or underscores.</p>
+                    <Button type="submit" disabled={saving}>Save username</Button>
+                  </form>
+                </Card>
+              )}
 
+              {!isDemo && (
+                <Card>
+                  <SectionTitle>Delete account</SectionTitle>
+                  <p className="mb-4 text-sm text-sepia/70">
+                    This permanently deletes your account, profile picture, and content linked to it.
+                  </p>
+                  <form className="space-y-4" onSubmit={handleDeleteAccount}>
+                    <Field id="deletePassword" label="Confirm with your password">
+                      <input id="deletePassword" type="password" required maxLength={128}
+                        className={inputClass} value={deletePassword}
+                        onChange={(event) => setDeletePassword(event.target.value)}
+                        autoComplete="current-password" />
+                    </Field>
+                    <Button type="submit" variant="danger">Delete my account</Button>
+                  </form>
+                </Card>
+              )}
             </div>
           </div>
         )}
       </Container>
     </Page>
   )
-}
-
-function toForm(profile) {
-  return {
-    displayName: profile.displayName ?? '',
-    bio: profile.bio ?? '',
-    favoriteGenres: profile.favoriteGenres ?? '',
-    readingGoal: profile.readingGoal ?? 0,
-    themePreference: profile.themePreference ?? 'LIGHT',
-    notifyMeetings: profile.notifyMeetings ?? true,
-    notifyMessages: profile.notifyMessages ?? true,
-    notifyReactions: profile.notifyReactions ?? true,
-    showAvatars: profile.showAvatars ?? true,
-  }
 }

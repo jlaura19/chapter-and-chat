@@ -1,10 +1,14 @@
 import uuid
 
 import pytest
+from sqlalchemy.orm import Session
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
+from app.database import engine
 from app.main import app
+from app.models import User
+from app.passwords import hash_password
 
 
 @pytest.fixture(scope="module")
@@ -17,8 +21,20 @@ def _unique(prefix: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex[:8]}"
 
 
-def _guest(client: TestClient, guest_id: str | None = None) -> dict:
-    response = client.post("/api/auth/guest", json={"guestId": guest_id or str(uuid.uuid4())})
+def _guest(client: TestClient) -> dict:
+    response = client.post("/api/auth/guest", json={})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    return {
+        "headers": {"Authorization": f"Bearer {body['accessToken']}"},
+        "token": body["accessToken"],
+        "user": body["user"],
+    }
+
+
+def _user(client: TestClient) -> dict:
+    username = _unique("reader")
+    response = client.post("/api/auth/register", json={"username": username, "password": "secret123"})
     assert response.status_code == 200, response.text
     body = response.json()
     return {
@@ -52,15 +68,43 @@ def test_health(client):
     assert client.get("/api/health").json() == {"status": "ok"}
 
 
-def test_guest_session_is_stable_per_browser(client):
-    guest_id = str(uuid.uuid4())
-    actor = _guest(client, guest_id)
-    repeat = _guest(client, guest_id)
-    another_browser = _guest(client)
+def test_guest_session_opens_shared_seeded_demo(client):
+    actor = _guest(client)
+    repeat = _guest(client)
 
     assert actor["user"]["id"] == repeat["user"]["id"]
-    assert actor["user"]["id"] != another_browser["user"]["id"]
+    assert actor["user"]["username"] == "demo_reader"
+    assert "email" not in actor["user"]
+    books = client.get("/api/books", headers=actor["headers"]).json()
+    assert len(books) >= 13
+    assert len({book["genre"] for book in books}) >= 10
+    assert all(book["coverImageUrl"] for book in books)
+    clubs = client.get("/api/clubs", headers=actor["headers"]).json()
+    assert len(clubs) >= 5
+    mystery_club = next(club for club in clubs if club["name"] == "Midnight Mystery Society")
+    assert len(client.get(
+        f"/api/clubs/{mystery_club['id']}/members", headers=actor["headers"]
+    ).json()) >= 4
+    assert client.get(
+        f"/api/clubs/{mystery_club['id']}/boards", headers=actor["headers"]
+    ).json()
+    assert client.get(
+        f"/api/clubs/{mystery_club['id']}/events", headers=actor["headers"]
+    ).json()
+    assert client.get(
+        f"/api/clubs/{mystery_club['id']}/nominations", headers=actor["headers"]
+    ).json()
+    book_id = next(book["id"] for book in books if book["title"] == "Orbit of the Acacia")
+    reviews = client.get(f"/api/books/{book_id}/reviews", headers=actor["headers"]).json()
+    assert reviews[0]["reviewerAvatarUrl"]
+    assert len(client.get("/api/notifications", headers=actor["headers"]).json()) >= 2
     assert client.get("/api/auth/me", headers=actor["headers"]).json()["id"] == actor["user"]["id"]
+    assert client.request(
+        "DELETE",
+        "/api/profile",
+        json={"password": "anything"},
+        headers=actor["headers"],
+    ).status_code == 403
 
 
 def test_invite_code_rotates_and_progress_is_readable(client):
@@ -84,30 +128,119 @@ def test_protected_routes_require_token(client):
     assert client.get("/api/clubs").status_code in (401, 403)
 
 
-def test_email_register_and_login(client):
-    payload = {"email": "Reader@Example.com", "password": "secret123", "displayName": "Reader One"}
+def test_username_register_and_login(client):
+    payload = {"username": "ReaderOne", "password": "secret123"}
     registered = client.post("/api/auth/register", json=payload)
     assert registered.status_code == 200
-    assert registered.json()["user"]["email"] == "reader@example.com"
-
+    assert registered.json()["user"]["username"] == "readerone"
+    assert "email" not in registered.json()["user"]
+    assert "bio" not in registered.json()["user"]
     assert client.post("/api/auth/register", json=payload).status_code == 409
-    assert client.post("/api/auth/register", json={**payload, "email": "x@y.io", "password": "short"}).status_code == 422
+    assert client.post(
+        "/api/auth/register", json={"username": "readerone", "password": "secret123"}
+    ).status_code == 409
+    rejected_profile_fields = client.put(
+        "/api/profile",
+        json={"username": "updated_reader", "bio": "Not accepted"},
+        headers={"Authorization": f"Bearer {registered.json()['accessToken']}"},
+    )
+    assert rejected_profile_fields.status_code == 422
+    profile = client.put(
+        "/api/profile",
+        json={"username": "updated_reader"},
+        headers={"Authorization": f"Bearer {registered.json()['accessToken']}"},
+    )
+    assert profile.status_code == 200
+    assert profile.json()["username"] == "updated_reader"
+    assert "bio" not in profile.json()
 
-    login = client.post("/api/auth/login", json={"email": "reader@example.com", "password": "secret123"})
+    assert client.post("/api/auth/register", json={"username": "short", "password": "short"}).status_code == 422
+
+    login = client.post("/api/auth/login", json={"username": "UPDATED_READER", "password": "secret123"})
     assert login.status_code == 200
     me = client.get("/api/auth/me", headers={"Authorization": f"Bearer {login.json()['accessToken']}"})
-    assert me.json()["displayName"] == "Reader One"
-    assert client.post("/api/auth/login", json={"email": "reader@example.com", "password": "wrong-pass"}).status_code == 401
+    assert me.json()["username"] == "updated_reader"
+    assert client.post(
+        "/api/auth/login", json={"username": "updated_reader", "password": "wrong-pass"}
+    ).status_code == 401
 
 
-def test_account_deletion_and_signup_are_not_offered(client):
+def test_legacy_account_migration_clears_email(client):
+    with Session(engine) as db:
+        db.add(
+            User(
+                username="legacy_reader",
+                email="legacy@example.test",
+                password_hash=hash_password("legacy-password"),
+                display_name="Legacy Reader",
+                bio="Old bio",
+                favorite_genres="Mystery",
+                reading_goal=25,
+            )
+        )
+        db.commit()
+
+    migrated = client.post(
+        "/api/auth/migrate",
+        json={
+            "email": "LEGACY@example.test",
+            "username": "new_reader",
+            "password": "legacy-password",
+        },
+    )
+    assert migrated.status_code == 200
+    assert migrated.json()["user"]["username"] == "new_reader"
+    assert "email" not in migrated.json()["user"]
+
+    login = client.post("/api/auth/login", json={"username": "new_reader", "password": "legacy-password"})
+    assert login.status_code == 200
+    with Session(engine) as db:
+        assert db.query(User).filter_by(id=migrated.json()["user"]["id"]).one().email is None
+
+
+def test_profile_picture_upload_is_persisted_as_user_data(client):
+    actor = _user(client)
+    uploaded = client.post(
+        "/api/profile/avatar",
+        files={"avatar": ("profile.png", b"\x89PNG\r\n\x1a\nsample-image", "image/png")},
+        headers=actor["headers"],
+    )
+    assert uploaded.status_code == 200
+    avatar_url = uploaded.json()["avatarUrl"]
+    assert avatar_url.startswith("/api/profile/avatar/")
+
+    image = client.get(avatar_url)
+    assert image.status_code == 200
+    assert image.headers["content-type"] == "image/png"
+    assert image.content == b"\x89PNG\r\n\x1a\nsample-image"
+
+
+def test_account_deletion_and_signup_endpoint(client):
+    actor = _user(client)
+    book = client.post(
+        "/api/books",
+        data={"title": "Private Shelf Book", "author": "Demo Author"},
+        headers=actor["headers"],
+    )
+    assert book.status_code == 201
     assert client.post("/api/auth/signup", json={}).status_code == 404
-    assert client.request("DELETE", "/api/profile", json={}).status_code == 405
+    deleted = client.request(
+        "DELETE",
+        "/api/profile",
+        json={"password": "secret123"},
+        headers=actor["headers"],
+    )
+    assert deleted.status_code == 200
+    assert deleted.json() == {"deleted": True}
+    assert client.get("/api/auth/me", headers=actor["headers"]).status_code == 401
+    assert all(item["title"] != "Private Shelf Book" for item in client.get(
+        "/api/books", headers=_user(client)["headers"]
+    ).json())
 
 
 def test_public_club_join_is_instant(client):
-    owner = _guest(client)
-    joiner = _guest(client)
+    owner = _user(client)
+    joiner = _user(client)
     club = _create_club(client, owner, "public")
 
     response = client.post(f"/api/clubs/{club['id']}/join", json={}, headers=joiner["headers"])
@@ -116,9 +249,9 @@ def test_public_club_join_is_instant(client):
 
 
 def test_private_club_is_listed_but_invite_code_stays_admin_only(client):
-    owner = _guest(client)
-    outsider = _guest(client)
-    invited = _guest(client)
+    owner = _user(client)
+    outsider = _user(client)
+    invited = _user(client)
     club = _create_club(client, owner, "private")
     invite_code = club["inviteCode"]
     assert invite_code
@@ -144,8 +277,8 @@ def test_private_club_is_listed_but_invite_code_stays_admin_only(client):
 
 
 def test_private_club_join_without_code_requires_approval(client):
-    owner = _guest(client)
-    outsider = _guest(client)
+    owner = _user(client)
+    outsider = _user(client)
     club = _create_club(client, owner, "private")
 
     response = client.post(f"/api/clubs/{club['id']}/join", json={}, headers=outsider["headers"])
@@ -156,8 +289,8 @@ def test_private_club_join_without_code_requires_approval(client):
 
 
 def test_private_club_join_request_can_be_approved(client):
-    owner = _guest(client)
-    requester = _guest(client)
+    owner = _user(client)
+    requester = _user(client)
     club = _create_club(client, owner, "private")
 
     pending = client.post(f"/api/clubs/{club['id']}/join", json={}, headers=requester["headers"])
@@ -185,8 +318,8 @@ def test_private_club_join_request_can_be_approved(client):
 
 
 def test_boards_and_messages_are_members_only(client):
-    owner = _guest(client)
-    outsider = _guest(client)
+    owner = _user(client)
+    outsider = _user(client)
     club = _create_club(client, owner, "private")
     board = _create_board(client, owner, club["id"])
 
@@ -209,8 +342,8 @@ def test_boards_and_messages_are_members_only(client):
 
 
 def test_event_rsvp_yes_no_maybe(client):
-    owner = _guest(client)
-    member = _guest(client)
+    owner = _user(client)
+    member = _user(client)
     club = _create_club(client, owner, "public")
     client.post(f"/api/clubs/{club['id']}/join", json={}, headers=member["headers"])
 
@@ -248,9 +381,9 @@ def test_websocket_rejects_bad_token(client):
 
 
 def test_websocket_subscribe_and_message_broadcast_for_members(client):
-    owner = _guest(client)
-    member = _guest(client)
-    outsider = _guest(client)
+    owner = _user(client)
+    member = _user(client)
+    outsider = _user(client)
     club = _create_club(client, owner, "public")
     client.post(f"/api/clubs/{club['id']}/join", json={}, headers=member["headers"])
     board = _create_board(client, owner, club["id"])
@@ -288,8 +421,8 @@ def test_websocket_subscribe_and_message_broadcast_for_members(client):
 
 
 def test_removed_member_stops_receiving_board_traffic(client):
-    owner = _guest(client)
-    member = _guest(client)
+    owner = _user(client)
+    member = _user(client)
     club = _create_club(client, owner, "public")
     client.post(f"/api/clubs/{club['id']}/join", json={}, headers=member["headers"])
     board = _create_board(client, owner, club["id"])

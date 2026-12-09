@@ -120,7 +120,7 @@ export default function MembersPanel({ club, isOwner, isAdmin, onRefresh }) {
           <SectionTitle aside={<Badge>{members.length} members</Badge>}>Reading progress</SectionTitle>
           {leader && (
             <p className="mb-4 text-sm italic text-sepia/70">
-              Furthest along: {leader.user.displayName || leader.user.username}, page {leader.page}
+              Furthest along: {leader.user.username}, page {leader.page}
               {totalPages > 0 && ` of ${totalPages}`}.
             </p>
           )}
@@ -133,7 +133,7 @@ export default function MembersPanel({ club, isOwner, isAdmin, onRefresh }) {
                   <Avatar user={member.user} size="sm" />
                   <div className="min-w-[10rem] flex-1">
                     <p className="font-display">
-                      {member.user.displayName || member.user.username}
+                      {member.user.username}
                       <span className="ml-2 text-xs uppercase tracking-wide text-sepia/60">{member.role}</span>
                     </p>
                     {entry ? (
@@ -178,7 +178,7 @@ export default function MembersPanel({ club, isOwner, isAdmin, onRefresh }) {
                 {requests.map((request) => (
                   <li key={request.id} className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-gold/50 bg-parchment p-3">
                     <div>
-                      <p className="font-display">{request.user.displayName || request.user.username}</p>
+                      <p className="font-display">{request.user.username}</p>
                       <p className="text-xs text-sepia/70">Requested {formatWhen(request.createdAt)}</p>
                     </div>
                     <div className="flex gap-2">

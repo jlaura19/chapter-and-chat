@@ -4,13 +4,6 @@ from sqlalchemy.orm import Session
 from .models import ClubMembership, Notification, User
 from .realtime import hub
 
-# Maps a notification kind to the member preference that gates it. Kinds not listed always notify.
-_PREFERENCE_BY_KIND = {
-    "event": User.notify_meetings,
-    "announcement": User.notify_messages,
-    "message": User.notify_messages,
-}
-
 
 def notify_users(db: Session, user_ids: list[int], club_id: int | None, kind: str, message: str) -> None:
     if not user_ids:
@@ -28,9 +21,6 @@ def notify_members(
     stmt = select(User.id).join(ClubMembership, ClubMembership.user_id == User.id).where(
         ClubMembership.club_id == club_id
     )
-    preference = _PREFERENCE_BY_KIND.get(kind)
-    if preference is not None:
-        stmt = stmt.where(preference.is_(True))
     if exclude_user_id is not None:
         stmt = stmt.where(User.id != exclude_user_id)
     user_ids = list(db.scalars(stmt))
