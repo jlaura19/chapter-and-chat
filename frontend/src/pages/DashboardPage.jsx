@@ -49,7 +49,7 @@ export default function DashboardPage() {
               <h2 id="reader-suite-title" className="font-display text-3xl">Personal Reader Suite</h2>
               <p className="italic text-sepia/70">
                 {isDemo
-                  ? 'Shared judges’ demo: other guests can see activity on this account.'
+                  ? 'Activity in this shared reading space is visible to other visitors.'
                   : 'Your shelf is linked to your username; journal entries are private to your account.'}
               </p>
             </header>
