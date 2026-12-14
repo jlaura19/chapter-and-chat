@@ -70,14 +70,14 @@ export default function BookFormPage() {
       title: title.trim(),
       author: author.trim(),
       genre: genre.trim(),
-      readingStatus,
+      reading_status: readingStatus,
       rating,
-      reviewNotes: reviewNotes.trim(),
+      review_notes: reviewNotes.trim(),
     }
 
-    formData.append('book', new Blob([JSON.stringify(bookPayload)], { type: 'application/json' }))
+    Object.entries(bookPayload).forEach(([key, value]) => formData.append(key, String(value)))
     if (coverImageFile) {
-      formData.append('coverImage', coverImageFile)
+      formData.append('cover_image', coverImageFile)
     }
 
     try {
@@ -98,7 +98,7 @@ export default function BookFormPage() {
     <Page>
       <AppHeader
         title={titleText}
-        subtitle="Create a shared book entry and track your reading status."
+        subtitle="Add a book to your reading collection and track your reading status."
         primaryAction={{ to: '/community', label: 'Open Community' }}
       />
 

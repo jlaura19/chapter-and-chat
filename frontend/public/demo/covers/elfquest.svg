@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <defs>
+    <linearGradient id="forest" x2="0" y2="1">
+      <stop stop-color="#d9d4c0"/>
+      <stop offset=".55" stop-color="#71816c"/>
+      <stop offset="1" stop-color="#273d37"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#forest)" d="M0 0h300v450H0z"/>
+  <circle cx="150" cy="201" r="67" fill="#e9e3ca" opacity=".8"/>
+  <path d="M0 287 50 167l34 120 47-156 36 156 51-129 30 129 52-118v281H0z" fill="#354c42"/>
+  <path d="M0 344q72-67 150 0t150-9v115H0z" fill="#243a35"/>
+  <path d="M149 233v72m-20-45 20-25 21 25" fill="none" stroke="#ded3a8" stroke-width="5"/>
+  <text x="150" y="64" fill="#33443b" font-family="Georgia,serif" font-size="25" letter-spacing="2" text-anchor="middle">ELFQUEST</text>
+  <text x="150" y="95" fill="#33443b" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" text-anchor="middle">THE COMPLETE COLLECTION</text>
+  <text x="150" y="390" fill="#e9e3ca" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" text-anchor="middle">WENDY &amp; RICHARD PINI</text>
+  <text x="150" y="416" fill="#d1c6a0" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" text-anchor="middle">VOLUME ONE</text>
+</svg>

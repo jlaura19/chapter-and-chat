@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <path fill="#f3e8d2" d="M0 0h300v450H0z"/>
+  <path fill="#992d42" d="M0 0h300v24H0zM0 426h300v24H0z"/>
+  <circle cx="224" cy="114" r="56" fill="#d77668"/>
+  <circle cx="224" cy="114" r="30" fill="#f4c27a"/>
+  <path d="M33 95h112v17H33zm0 28h83v9H33zm0 17h102v9H33zM178 207h86v72h-86z" fill="#454b68"/>
+  <path d="M190 220h62v46h-62z" fill="#e1ae74"/>
+  <path d="M39 201h105v77H39z" fill="#c94c58"/>
+  <path d="M49 212h85v55H49z" fill="#f3e8d2"/>
+  <text x="150" y="320" fill="#322f3a" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">THE LITERATURE</text>
+  <text x="150" y="351" fill="#992d42" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="middle">BOOK</text>
+  <text x="150" y="382" fill="#51485a" font-family="Arial,sans-serif" font-size="13" letter-spacing="2" text-anchor="middle">BIG IDEAS SIMPLY EXPLAINED</text>
+  <text x="150" y="410" fill="#51485a" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" text-anchor="middle">DK</text>
+</svg>

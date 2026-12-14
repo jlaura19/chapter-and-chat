@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <defs>
+    <linearGradient id="library" x2="0" y2="1">
+      <stop stop-color="#202d34"/>
+      <stop offset="1" stop-color="#785b3e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#library)" d="M0 0h300v450H0z"/>
+  <path d="M48 84h204v190H48z" fill="#27353a" stroke="#d7b76f" stroke-width="3"/>
+  <path d="M66 107h24v141H66zm36-9h19v150h-19zm32 14h25v136h-25zm39-8h18v144h-18zm32 12h26v132h-26z" fill="#a16d47"/>
+  <path d="M66 160h24m12 18h19m32-26h25m14 43h18m14-21h26" stroke="#e0bf79" stroke-width="4"/>
+  <circle cx="149" cy="294" r="22" fill="#edcf86"/>
+  <path d="M0 338h300v112H0z" fill="#17252c"/>
+  <text x="150" y="359" fill="#f1dfb8" font-family="Georgia,serif" font-size="29" text-anchor="middle">THE UNSPOKEN</text>
+  <text x="150" y="395" fill="#f1dfb8" font-family="Georgia,serif" font-size="35" text-anchor="middle">LIBRARY</text>
+  <text x="150" y="424" fill="#d5a35b" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" text-anchor="middle">EVERY STORY LEAVES A TRACE</text>
+</svg>

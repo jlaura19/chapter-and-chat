@@ -4,6 +4,7 @@ import { Avatar, Button, Card, Container, Field, Notice, Page, SectionTitle, inp
 import api from '../services/api'
 import { errorMessage } from '../services/errors'
 import { clearToken } from '../services/session'
+import { BROWSER_PREVIEW } from '../services/api'
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState(null)
@@ -12,7 +13,7 @@ export default function ProfilePage() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
-  const isDemo = profile?.username === 'demo_reader'
+  const isDemo = BROWSER_PREVIEW || profile?.username === 'demo_reader'
 
   useEffect(() => {
     api.get('/profile')
@@ -99,7 +100,9 @@ export default function ProfilePage() {
               <Avatar user={profile} size="lg" />
               <p className="font-display text-xl">@{profile.username}</p>
               {isDemo ? (
-                <p className="text-sm text-sepia/70">This shared profile is read-only.</p>
+                <p className="text-sm text-sepia/70">
+                  {BROWSER_PREVIEW ? 'This preview profile stays in this browser.' : 'This shared profile is read-only.'}
+                </p>
               ) : (
                 <>
                   <label className="cursor-pointer rounded-sm border border-gold px-4 py-2 font-display hover:border-burgundy">

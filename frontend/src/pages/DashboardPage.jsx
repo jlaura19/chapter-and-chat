@@ -7,13 +7,14 @@ import { Container, Notice, Page } from '../components/ui'
 import api from '../services/api'
 import { errorMessage } from '../services/errors'
 import { getCurrentUsername } from '../services/session'
+import { BROWSER_PREVIEW } from '../services/api'
 
 export default function DashboardPage() {
   const [books, setBooks] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const currentUsername = getCurrentUsername()
-  const isDemo = currentUsername === 'demo_reader'
+  const isDemo = true
 
   useEffect(() => {
     api.get('/books/mine')
@@ -48,9 +49,11 @@ export default function DashboardPage() {
               <p className="font-display text-xs uppercase tracking-[0.25em] text-burgundy"> · Personal</p>
               <h2 id="reader-suite-title" className="font-display text-3xl">Personal Reader Suite</h2>
               <p className="italic text-sepia/70">
-                {isDemo
-                  ? 'Activity in this shared reading space is visible to other visitors.'
-                  : 'Your shelf is linked to your username; journal entries are private to your account.'}
+                {BROWSER_PREVIEW
+                  ? 'Your reading activity stays in this browser.'
+                  : isDemo
+                    ? 'Activity in this shared reading space is visible to other visitors.'
+                    : 'Your shelf is linked to your username; journal entries are private to your account.'}
               </p>
             </header>
             <ReaderSuite
@@ -76,7 +79,7 @@ export default function DashboardPage() {
 
         <div className="flex justify-center border-t border-gold/50 pt-6">
           <Link to="/community" className="font-display text-burgundy underline-offset-4 hover:underline">
-            Explore shared book reviews
+            Explore book reviews
           </Link>
         </div>
       </Container>

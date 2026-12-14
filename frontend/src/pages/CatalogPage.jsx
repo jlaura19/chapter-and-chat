@@ -45,7 +45,7 @@ export default function CatalogPage() {
     <Page>
       <AppHeader
         title="Catalog"
-        subtitle="Browse all shared books, then jump into reviews and discussion."
+        subtitle="Browse books, then jump into reviews and discussions."
         primaryAction={{ to: '/books/new', label: 'Add New Book' }}
       />
 

@@ -1,10 +1,10 @@
 import { getToken } from './session'
+import { BROWSER_PREVIEW } from './api'
 
 const RECONNECT_BASE_MS = 1000
 const RECONNECT_MAX_MS = 15000
 const UNAUTHORIZED_CLOSE_CODE = 4401
 
-// Opens one authenticated socket to /ws. Subscriptions are replayed after every reconnect.
 export function connectBoardSocket({ onMessage, onStatus, onError }) {
   let socket = null
   let ready = false
@@ -14,8 +14,10 @@ export function connectBoardSocket({ onMessage, onStatus, onError }) {
   let subscribedBoardId = null
 
   const socketUrl = () => {
-    const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
-    return `${scheme}://${window.location.host}/ws`
+    const configuredOrigin = import.meta.env.PROD ? import.meta.env.VITE_API_ORIGIN : ''
+    const address = configuredOrigin ? new URL(configuredOrigin) : window.location
+    const scheme = address.protocol === 'https:' ? 'wss' : 'ws'
+    return `${scheme}://${address.host}/ws`
   }
 
   const sendFrame = (frame) => {
@@ -27,6 +29,9 @@ export function connectBoardSocket({ onMessage, onStatus, onError }) {
   }
 
   const open = () => {
+    if (BROWSER_PREVIEW || closed) {
+      return
+    }
     onStatus?.('connecting')
     socket = new WebSocket(socketUrl())
 
@@ -79,7 +84,6 @@ export function connectBoardSocket({ onMessage, onStatus, onError }) {
       subscribedBoardId = boardId
       sendFrame({ type: 'subscribe', boardId })
     },
-    // Returns false when the socket is not ready, so the caller can fall back to REST.
     send(boardId, body) {
       return sendFrame({ type: 'message', boardId, body })
     },

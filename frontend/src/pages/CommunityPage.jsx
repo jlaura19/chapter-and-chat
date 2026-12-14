@@ -126,7 +126,7 @@ export default function CommunityPage() {
     <Page>
       <AppHeader
         title="Community Reviews"
-        subtitle="Pick any shared book and post your review for everyone to read."
+        subtitle="Choose a book and share your thoughts with the reading community."
         primaryAction={{ to: '/books/new', label: 'Share A New Book' }}
       />
 

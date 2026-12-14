@@ -99,7 +99,7 @@ export default function ClubsPage() {
 
   return (
     <Page>
-      <AppHeader title="Book Clubs" subtitle="Gather a circle of readers around a shared shelf" />
+      <AppHeader title="Book Clubs" subtitle="Explore reading circles and current reads" />
       <Container>
         <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
           <section className="space-y-6">

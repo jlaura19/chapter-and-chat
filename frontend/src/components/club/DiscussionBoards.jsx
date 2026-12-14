@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import api from '../../services/api'
+import api, { BROWSER_PREVIEW } from '../../services/api'
 import { connectBoardSocket } from '../../services/realtime'
 import { errorMessage } from '../../services/errors'
 import { formatWhen } from '../../services/format'
@@ -10,6 +10,7 @@ const statusLabels = {
   connected: 'Live',
   reconnecting: 'Reconnecting…',
   unauthorized: 'Session expired',
+  local: 'Saved in this browser',
 }
 
 export default function DiscussionBoards({ clubId }) {
@@ -18,12 +19,12 @@ export default function DiscussionBoards({ clubId }) {
   const [messages, setMessages] = useState([])
   const [draft, setDraft] = useState('')
   const [error, setError] = useState('')
-  const [connection, setConnection] = useState('connecting')
+  const [connection, setConnection] = useState(BROWSER_PREVIEW ? 'local' : 'connecting')
   const [showCreate, setShowCreate] = useState(false)
   const [newBoard, setNewBoard] = useState({ title: '', prompt: '', kind: 'thread' })
+  const listEndRef = useRef(null)
   const socketRef = useRef(null)
   const activeBoardRef = useRef(null)
-  const listEndRef = useRef(null)
 
   useEffect(() => {
     api.get(`/clubs/${clubId}/boards`)
@@ -35,6 +36,9 @@ export default function DiscussionBoards({ clubId }) {
   }, [clubId])
 
   useEffect(() => {
+    if (BROWSER_PREVIEW) {
+      return undefined
+    }
     const socket = connectBoardSocket({
       onStatus: setConnection,
       onError: setError,
@@ -42,7 +46,9 @@ export default function DiscussionBoards({ clubId }) {
         if (message.boardId !== activeBoardRef.current) {
           return
         }
-        setMessages((previous) => (previous.some((item) => item.id === message.id) ? previous : [...previous, message]))
+        setMessages((previous) => (
+          previous.some((item) => item.id === message.id) ? previous : [...previous, message]
+        ))
       },
     })
     socketRef.current = socket
@@ -85,7 +91,9 @@ export default function DiscussionBoards({ clubId }) {
 
     try {
       const response = await api.post(`/clubs/${clubId}/boards/${activeBoardId}/messages`, { body })
-      setMessages((previous) => [...previous, response.data])
+      setMessages((previous) => (
+        previous.some((item) => item.id === response.data.id) ? previous : [...previous, response.data]
+      ))
     } catch (err) {
       setDraft(body)
       setError(errorMessage(err, 'Message could not be sent.'))
