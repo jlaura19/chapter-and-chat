@@ -99,7 +99,9 @@ export default function ProfilePage() {
               <Avatar user={profile} size="lg" />
               <p className="font-display text-xl">@{profile.username}</p>
               {isDemo ? (
-                <p className="text-sm text-sepia/70">This shared profile is read-only.</p>
+                <p className="text-sm text-sepia/70">
+                  This is the shared judges’ demo account. Its sample content is visible to other visitors.
+                </p>
               ) : (
                 <>
                   <label className="cursor-pointer rounded-sm border border-gold px-4 py-2 font-display hover:border-burgundy">

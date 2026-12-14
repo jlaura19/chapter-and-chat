@@ -115,11 +115,11 @@ export default function AuthPage({ onAuthenticated }) {
             </>
           )}
           <button type="button" disabled={busy} className="text-sepia/70 underline-offset-4 hover:underline"
-            onClick={() => submit('/auth/guest', {}, 'Could not continue as guest.')}>
+            onClick={() => submit('/auth/guest', {}, 'Could not open the demo account.')}>
             Continue as guest
           </button>
           <p className="max-w-xs text-center text-xs text-sepia/60">
-            Guest access uses one shared profile, so activity is visible to other visitors.
+            Guest mode uses one shared demo profile. Your activity there is visible to other visitors.
           </p>
         </div>
       </div>
