@@ -22,7 +22,7 @@ export default function AppHeader({ title, subtitle, primaryAction }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <Link to="/dashboard" className="flex items-center" aria-label="Chapter & Chat home">
-            <img src="/chapter-and-chat-logo.png" alt="" className="brand-mark h-14 w-[4.5rem] object-contain" />
+            <img src="/chapter-and-chat-logo-transparent.png" alt="" className="brand-mark h-14 w-[4.5rem] object-contain" />
           </Link>
           <div>
             <h1 className="font-display text-3xl">{title}</h1>

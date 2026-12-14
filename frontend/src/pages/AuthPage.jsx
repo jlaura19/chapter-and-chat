@@ -52,7 +52,7 @@ export default function AuthPage({ onAuthenticated }) {
     <main className="flex min-h-screen items-center justify-center bg-parchment px-6 py-10 font-body text-sepia">
       <div className="w-full max-w-md space-y-6 rounded-md border border-gold/70 bg-surface/70 p-8 shadow-card">
         <div className="text-center">
-          <img src="/chapter-and-chat-logo.png" alt="Chapter and Chat" className="brand-mark mx-auto h-20 object-contain" />
+          <img src="/chapter-and-chat-logo-transparent.png" alt="Chapter and Chat" className="brand-mark mx-auto h-20 object-contain" />
           <h1 className="mt-3 font-display text-3xl">{title}</h1>
           <p className="text-sm text-sepia/70">
             {isMigration

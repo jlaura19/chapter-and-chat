@@ -15,6 +15,13 @@ import { applyTheme } from './services/theme'
 import { getDemoProfile } from './services/demoStore'
 
 const INTRO_DURATION_MS = 2400
+const INTRO_COVERS = [
+  { file: 'mirror-islands.svg', className: 'opening-cover--one' },
+  { file: 'unspoken-library.svg', className: 'opening-cover--two' },
+  { file: 'the-vector.svg', className: 'opening-cover--three' },
+  { file: 'knockemout.svg', className: 'opening-cover--four' },
+  { file: 'unfelt.svg', className: 'opening-cover--five' },
+]
 
 export default function App() {
   const [isStarting, setIsStarting] = useState(true)
@@ -95,28 +102,15 @@ export default function App() {
   if (isStarting || startupError) {
     return (
       <main className="opening-screen" aria-label="Opening reading space">
-        <div className="opening-books" aria-hidden="true">
-          <svg className="opening-book opening-book-one" viewBox="0 0 96 76">
-            <path d="M12 17Q31 10 47 20v43Q29 53 12 61z" fill="#7a2e22" />
-            <path d="M47 20q18-10 37-3v44q-17-8-37 2z" fill="#5c2219" />
-            <path d="M47 20v43M18 22q13-4 23 1M18 29q13-4 23 1M54 23q13-5 24-2M54 30q13-5 24-2" fill="none" stroke="#e4d8c3" strokeWidth="2" />
-            <path d="M47 24v34" stroke="#c5a880" strokeWidth="3" />
-          </svg>
-          <svg className="opening-book opening-book-two" viewBox="0 0 82 96">
-            <path d="M19 11h49v70H19q-7 0-7-7V18q0-7 7-7" fill="#5c2219" />
-            <path d="M24 18h37v56H24q-5 0-5-5V23q0-5 5-5" fill="none" stroke="#c5a880" strokeWidth="2" />
-            <path d="M27 29h27M27 36h27M27 43h20" stroke="#e4d8c3" strokeWidth="2" />
-            <path d="M12 22h7v50h-7" fill="#7a2e22" />
-          </svg>
-          <svg className="opening-book opening-book-three" viewBox="0 0 96 76">
-            <path d="M10 19h75v46H10z" fill="#c5a880" />
-            <path d="M15 14h72v46H15z" fill="#7a2e22" />
-            <path d="M22 21h58v32H22z" fill="none" stroke="#fdfbf7" strokeWidth="2" />
-            <path d="M20 14v46" stroke="#5c2219" strokeWidth="5" />
-          </svg>
+        <div className="opening-covers" aria-hidden="true">
+          {INTRO_COVERS.map(({ file, className }) => (
+            <div className={`opening-cover-card ${className}`} key={file}>
+              <img src={`/demo/covers/${file}`} alt="" />
+            </div>
+          ))}
         </div>
         <img
-          src="/chapter-and-chat-logo.png"
+          src="/chapter-and-chat-logo-transparent.png"
           alt="Chapter and Chat logo"
           className="opening-logo"
         />
@@ -128,7 +122,7 @@ export default function App() {
             </button>
           </>
         ) : (
-          <p className="opening-caption">Preparing your reading space…</p>
+          <p className="opening-caption">Stories are better when shared.</p>
         )}
       </main>
     )

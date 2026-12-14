@@ -20,13 +20,22 @@ npm run dev
 
 ## Application preview
 
-<iframe
-  src="https://drive.google.com/file/d/1pPokc6C1MyCPd3f7efah3eKDWAsX5sxP/preview"
-  width="100%"
-  height="480"
-  allow="autoplay"
-  allowfullscreen
-  title="Chapter & Chat application preview">
-</iframe>
+<video controls preload="metadata" width="100%" poster="docs/assets/app-preview-poster.png">
+  <source src="docs/assets/app-preview.mp4" type="video/mp4">
+  Your browser does not support MP4 video. You can
+  <a href="docs/assets/app-preview.mp4">download the preview video</a>.
+</video>
 
-[Open the video on Google Drive](https://drive.google.com/file/d/1pPokc6C1MyCPd3f7efah3eKDWAsX5sxP/view?usp=sharing) · [Play the repository MP4](docs/assets/app-preview.mp4).
+### Screenshots
+
+<p align="center">
+  <img src="docs/assets/dashboard.png" width="49%" alt="Reading dashboard with a personal shelf and book club activity">
+  <img src="docs/assets/catalog-covers.png" width="49%" alt="Sample books in the catalog">
+</p>
+<p align="center">
+  <img src="docs/assets/discussion-thread.png" width="49%" alt="Book club discussion thread with sample replies">
+  <img src="docs/assets/live-chat.png" width="49%" alt="Live chat board with a browser-saved message">
+</p>
+<p align="center">
+  <img src="docs/assets/profile-settings.png" width="49%" alt="Profile, appearance, notification, and privacy settings">
+</p>
