@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import api from '../services/api'
-import { getCurrentUsername, clearToken } from '../services/session'
+import api, { BROWSER_PREVIEW } from '../services/api'
+import { clearToken, getCurrentUsername } from '../services/session'
 import { Avatar } from './ui'
 import NotificationBell from './NotificationBell'
 
@@ -41,16 +41,22 @@ export default function AppHeader({ title, subtitle, primaryAction }) {
             <Avatar user={me ?? { username: getCurrentUsername() }} size="sm" />
             <span>{me?.username || getCurrentUsername() || 'Reader'}</span>
           </Link>
-          {me && <button
-            type="button"
-            onClick={() => {
-              clearToken()
-              window.dispatchEvent(new Event('chapter-chat:session-expired'))
-            }}
-            className="rounded-full border border-gold/70 px-3 py-1 text-xs text-sepia/70 hover:border-burgundy hover:text-burgundy"
-          >
-            Sign out
-          </button>}
+          {BROWSER_PREVIEW ? (
+            <span className="rounded-full border border-gold/70 px-3 py-1 text-xs text-sepia/70">
+              Saved in this browser
+            </span>
+          ) : me && (
+            <button
+              type="button"
+              onClick={() => {
+                clearToken()
+                window.dispatchEvent(new Event('chapter-chat:session-expired'))
+              }}
+              className="rounded-full border border-gold/70 px-3 py-1 text-xs text-sepia/70 hover:border-burgundy hover:text-burgundy"
+            >
+              Sign out
+            </button>
+          )}
         </div>
       </div>
 

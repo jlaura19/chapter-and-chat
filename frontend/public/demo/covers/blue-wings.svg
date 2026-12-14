@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#587e91"/>
+      <stop offset=".7" stop-color="#c5b88d"/>
+      <stop offset="1" stop-color="#697750"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h300v450H0z"/>
+  <path d="M0 340q65-38 130 0t170-8v118H0z" fill="#425d47"/>
+  <path d="M36 197q77-111 153-17-66-25-103 43 69-49 124 1-92-15-144 67 17-64-30-94z" fill="#d9d4b0"/>
+  <path d="M39 205q76-78 133-25m-116 51q66-57 122-26m-102 59q55-43 104-25" fill="none" stroke="#507e91" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="238" cy="89" r="31" fill="#e4ca85" opacity=".8"/>
+  <text x="150" y="75" fill="#f7edc9" font-family="Georgia,serif" font-size="32" font-style="italic" text-anchor="middle">The Blue</text>
+  <text x="150" y="116" fill="#f7edc9" font-family="Georgia,serif" font-size="38" font-style="italic" text-anchor="middle">Wings</text>
+  <text x="150" y="404" fill="#f5eacb" font-family="Arial,sans-serif" font-size="15" letter-spacing="4" text-anchor="middle">JEF AERTS</text>
+</svg>

@@ -1,6 +1,6 @@
 # Book Club API (FastAPI)
 
-FastAPI backend for Chapter & Chat. The frontend in `../frontend` talks to it through the `/api` and `/ws` paths.
+Optional FastAPI backend for development and connected deployments. The frontend defaults to browser-local storage; set `VITE_USE_BACKEND=true` to connect it to this API.
 
 Regular accounts use a username and password. The `Continue as guest` action signs into one shared, seeded demo account so judges can explore books across multiple genres, clubs, member profiles, reviews, discussions, events, nominations, and illustrated profile/cover images. Demo changes are shared with other visitors; do not enter real personal information in demo mode.
 
@@ -40,7 +40,7 @@ uvicorn app.main:app --reload --port 8000
 
 Run **one worker only** (do not pass `--workers`). WebSocket fan-out uses an in-process hub (`app/realtime.py`). Multiple workers would split the connections, so scaling out needs a shared broker such as Redis first.
 
-The Vite dev server and preview proxy `/api` and `/ws` to `http://localhost:8000`.
+For local development with the frontend connected, set `VITE_USE_BACKEND=true` in `frontend/.env.local`. The Vite dev server proxies `/api` and `/ws` to `http://localhost:8000`; the backend must be running separately. The browser-only preview remains the default. For a deployed frontend, configure `VITE_API_ORIGIN` to the backend origin and allow the deployed frontend in `CORS_ORIGINS`.
 
 ## Tests
 

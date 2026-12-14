@@ -1,9 +1,17 @@
 import axios from 'axios'
 import { clearToken, getToken } from './session'
+import { demoAdapter } from './demoStore'
+
+export const BACKEND_ENABLED = import.meta.env.VITE_USE_BACKEND === 'true'
+export const BROWSER_PREVIEW = !BACKEND_ENABLED
+const API_ORIGIN = import.meta.env.PROD
+  ? import.meta.env.VITE_API_ORIGIN?.replace(/\/$/, '')
+  : ''
 
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_ORIGIN ? `${API_ORIGIN}/api` : '/api',
   timeout: 10000,
+  ...(BROWSER_PREVIEW ? { adapter: demoAdapter } : {}),
 })
 
 api.interceptors.request.use((config) => {

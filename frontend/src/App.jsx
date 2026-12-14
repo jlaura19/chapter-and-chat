@@ -8,19 +8,19 @@ import ClubsPage from './pages/ClubsPage'
 import ClubDetailPage from './pages/ClubDetailPage'
 import ProfilePage from './pages/ProfilePage'
 import AuthPage from './pages/AuthPage'
-import api from './services/api'
+import api, { BROWSER_PREVIEW } from './services/api'
 import { errorMessage } from './services/errors'
 import { clearToken, getToken, setSession } from './services/session'
 import { applyTheme } from './services/theme'
+import { getDemoProfile } from './services/demoStore'
 
 const INTRO_DURATION_MS = 2400
 
 export default function App() {
   const [isStarting, setIsStarting] = useState(true)
-  const [needsAuth, setNeedsAuth] = useState(false)
   const [startupError, setStartupError] = useState('')
+  const [needsAuth, setNeedsAuth] = useState(false)
   const [attempt, setAttempt] = useState(0)
-
   useEffect(() => {
     let cancelled = false
 
@@ -29,23 +29,37 @@ export default function App() {
       setIsStarting(true)
       setStartupError('')
       let authenticated = false
-      try {
-        if (getToken()) {
-          await api.get('/auth/me')
+      if (BROWSER_PREVIEW) {
+        try {
+          setSession({ accessToken: 'browser-demo', user: getDemoProfile() })
+          applyTheme()
           authenticated = true
-        }
-      } catch (error) {
-        if (error.response?.status !== 401) {
+        } catch (error) {
           if (!cancelled) {
-            const fallback = error.code === 'ECONNABORTED'
-              ? 'The server took too long to respond. Check that the backend is running, then try again.'
-              : 'Could not reach the server. Check that the backend is running, then try again.'
-            setStartupError(errorMessage(error, fallback))
+            setStartupError(error instanceof Error ? error.message : 'Could not load the browser preview.')
             setIsStarting(false)
           }
           return
         }
-        clearToken()
+      } else {
+        try {
+          if (getToken()) {
+            await api.get('/auth/me')
+            authenticated = true
+          }
+        } catch (error) {
+          if (error.response?.status !== 401) {
+            if (!cancelled) {
+              const fallback = error.code === 'ECONNABORTED'
+                ? 'The server took too long to respond. Check that the backend is running, then try again.'
+                : 'Could not reach the backend. Check that it is running, then try again.'
+              setStartupError(errorMessage(error, fallback))
+              setIsStarting(false)
+            }
+            return
+          }
+          clearToken()
+        }
       }
       await new Promise((resolve) => setTimeout(
         resolve,
@@ -58,7 +72,6 @@ export default function App() {
     }
 
     restoreSession()
-
     const handleSessionExpired = () => setAttempt((count) => count + 1)
     window.addEventListener('chapter-chat:session-expired', handleSessionExpired)
     return () => {
@@ -110,11 +123,7 @@ export default function App() {
         {startupError ? (
           <>
             <p role="alert" className="opening-error">{startupError}</p>
-            <button
-              type="button"
-              onClick={() => setAttempt((count) => count + 1)}
-              className="opening-retry"
-            >
+            <button type="button" onClick={() => setAttempt((count) => count + 1)} className="opening-retry">
               Try again
             </button>
           </>

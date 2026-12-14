@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <defs>
+    <linearGradient id="space" x2="1" y2="1">
+      <stop stop-color="#163c59"/>
+      <stop offset="1" stop-color="#3c7281"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#space)" d="M0 0h300v450H0z"/>
+  <path d="M0 93 300 15M0 147 300 69M0 201 300 123M0 255 300 177" stroke="#a9d0c4" stroke-width="1" opacity=".5"/>
+  <path d="M37 0v280m56-280v280m56-280v280m56-280v280m56-280v280" stroke="#a9d0c4" stroke-width="1" opacity=".35"/>
+  <circle cx="150" cy="202" r="82" fill="#172c46" stroke="#d2c890" stroke-width="4"/>
+  <path d="m93 224 54-91 59 91-59 40z" fill="#80b3b0"/>
+  <path d="m93 224 54 40v-131z" fill="#d2c890"/>
+  <text x="150" y="69" fill="#f3e8c1" font-family="Arial,sans-serif" font-size="38" letter-spacing="9" text-anchor="middle">THE</text>
+  <text x="150" y="348" fill="#f3e8c1" font-family="Arial,sans-serif" font-size="41" letter-spacing="8" text-anchor="middle">VECTOR</text>
+  <text x="150" y="397" fill="#d2e0d1" font-family="Arial,sans-serif" font-size="16" letter-spacing="4" text-anchor="middle">KAI SULLIVAN</text>
+</svg>
