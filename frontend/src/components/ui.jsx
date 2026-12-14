@@ -1,4 +1,5 @@
 import { resolveMediaUrl } from '../services/media'
+import { readProfileSettings } from '../services/profileSettings'
 
 export const inputClass =
   'w-full rounded-sm border border-gold/70 bg-parchment px-3 py-2 font-body text-sepia placeholder:text-sepia/40 focus:border-burgundy focus:outline-none'
@@ -91,8 +92,9 @@ export function Avatar({ user, size = 'md' }) {
   }
   const label = (user?.username || '?').trim()
   const src = resolveMediaUrl(user?.avatarUrl)
+  const showAvatars = readProfileSettings().settings.showAvatars
 
-  if (src) {
+  if (src && showAvatars) {
     return <img src={src} alt="" className={`${sizes[size]} rounded-full border border-gold object-cover`} />
   }
 
